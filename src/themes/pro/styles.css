@@ -1,0 +1,324 @@
+/* ═══════════════════════════════════════════════════════
+   Pro — story-led professional theme
+   Warm neutral ground, one violet accent, light + dark.
+   ═══════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-2: #ebe9e3;
+  --ink: #1d1d1b;
+  --ink-2: #45453f;
+  --muted: #6a6a63;
+  --line: #d6d3ca;
+  --accent: #5b45e0;
+  --accent-ink: #ffffff;
+  --invert-bg: #1d1d1b;
+  --invert-ink: #f4f3ef;
+  --radius: 12px;
+  --gutter: clamp(16px, 5vw, 80px);
+  --font: 'Archivo', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131312;
+    --surface: #1c1c1a;
+    --surface-2: #262623;
+    --ink: #f1efe9;
+    --ink-2: #c9c6bd;
+    --muted: #9d9a91;
+    --line: #34332f;
+    --accent: #a898ff;
+    --accent-ink: #131312;
+    --invert-bg: #f1efe9;
+    --invert-ink: #131312;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* the static header holds the old theme's game icons; pro renders its own nav */
+.site-header { display: none; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 16px; top: 16px; z-index: 1000; background: var(--surface); padding: 8px 12px; }
+
+#app.container { max-width: 1280px; margin: 0 auto; padding: 0; }
+
+/* entry animation hook from renderer.js */
+.enter { animation: proEnter 500ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes proEnter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .enter { animation: none; }
+}
+
+/* ── Type ── */
+.pro-eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pro-h1 { margin: 0; font-size: clamp(36px, 5.2vw, 64px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+.pro-h2 { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; }
+.pro-h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 800; }
+.pro-h4 { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
+.pro-lede { margin: 0; font-size: clamp(17px, 1.6vw, 21px); color: var(--ink-2); max-width: 52ch; }
+.pro-body { margin: 0; color: var(--ink-2); }
+.pro-meta { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.pro-note { margin: -12px 0 28px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+/* ── Primitives ── */
+.pro-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.pro-chip {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.pro-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform .15s ease, background .15s ease;
+}
+.pro-btn:hover { transform: translateY(-1px); }
+.pro-btn-solid { background: var(--ink); color: var(--bg); }
+.pro-btn-outline { border: 1.5px solid var(--ink); }
+.pro-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ── Sections ── */
+.pro-section { padding: 80px var(--gutter); }
+.pro-section-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 36px; align-items: flex-start; }
+
+/* ── Nav ── */
+.pro-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px var(--gutter);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.pro-brand { font-weight: 800; font-size: 18px; text-decoration: none; margin-right: auto; }
+.pro-nav-links { display: flex; gap: 28px; font-size: 15px; }
+.pro-nav-links a { text-decoration: none; color: var(--ink-2); }
+.pro-nav-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.pro-nav-cta { min-height: 40px; }
+.pro-nav-toggle {
+  display: none;
+  width: 44px; height: 44px;
+  align-items: center; justify-content: center;
+  border: 1.5px solid var(--ink); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+  cursor: pointer;
+}
+
+/* ── Hero ── */
+.pro-hero { padding: 104px var(--gutter) 64px; }
+.pro-hero-copy { display: flex; flex-direction: column; gap: 22px; max-width: 880px; }
+
+/* ── Impact ── */
+.pro-impact { padding: 0 var(--gutter) 24px; }
+.pro-impact-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pro-stat { padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+.pro-stat-value { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.pro-stat-label { font-family: var(--mono); font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+/* ── Story ── */
+.pro-story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: beat; }
+.pro-beat { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 2px solid var(--ink); }
+.pro-beat .pro-chip { align-self: flex-start; }
+
+/* ── Case studies ── */
+.pro-cases { display: flex; flex-direction: column; gap: 24px; }
+.pro-case { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; padding: 28px; }
+.pro-case:nth-child(even) .pro-case-visual { order: 2; }
+.pro-case-visual {
+  min-height: 240px;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 55%, transparent) 14px 15px),
+    var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+.pro-case-index { font-size: 56px; font-weight: 800; line-height: 1; color: var(--accent); }
+.pro-case-domain { font-family: var(--mono); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.pro-case-body { display: flex; flex-direction: column; gap: 14px; }
+.pro-case-body > .pro-eyebrow { color: var(--muted); }
+.pro-case-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.pro-case-details summary::-webkit-details-marker { display: none; }
+.pro-case-details summary::after { content: '→'; transition: transform .2s ease; }
+.pro-case-details[open] summary::after { transform: rotate(90deg); }
+.pro-case-dl { margin: 4px 0 0; display: grid; grid-template-columns: 120px 1fr; gap: 10px 20px; }
+.pro-case-dl dt { font-family: var(--mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding-top: 3px; }
+.pro-case-dl dd { margin: 0; color: var(--ink-2); }
+
+/* ── Experience ── */
+.pro-sec-experience { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; }
+.pro-sec-experience .pro-section-head { margin-bottom: 0; gap: 14px; }
+.pro-timeline { display: flex; flex-direction: column; gap: 36px; border-left: 2px solid var(--ink); padding-left: 28px; }
+.pro-job { position: relative; }
+.pro-job::before {
+  content: '';
+  position: absolute;
+  left: -36px; top: 8px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.pro-job-head { margin-bottom: 10px; }
+.pro-bullets { display: flex; flex-direction: column; gap: 6px; color: var(--ink-2); }
+.pro-bullets li { padding-left: 18px; position: relative; }
+.pro-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--muted); }
+
+/* ── Skills ── */
+.pro-sec-skills { background: var(--surface); border-block: 1px solid var(--line); }
+.pro-skill-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+
+/* ── Playground ── */
+.pro-play-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pro-play {
+  width: 100%;
+  min-height: 120px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.pro-play:hover { transform: translateY(-2px); border-color: var(--accent); }
+.pro-play-name { font-weight: 800; }
+
+/* ── Contact ── */
+.pro-contact {
+  margin: 40px var(--gutter) 64px;
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: 16px;
+  background: var(--invert-bg);
+  color: var(--invert-ink);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px 40px;
+  align-items: center;
+}
+.pro-contact-copy { display: flex; flex-direction: column; gap: 10px; }
+.pro-contact .pro-eyebrow { color: color-mix(in srgb, var(--accent) 60%, var(--invert-ink)); }
+.pro-contact .pro-meta { color: color-mix(in srgb, var(--invert-ink) 70%, transparent); }
+.pro-contact .pro-btn-solid { background: var(--invert-ink); color: var(--invert-bg); }
+.pro-contact .pro-btn-outline { border-color: var(--invert-ink); }
+.pro-foot {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: color-mix(in srgb, var(--invert-ink) 60%, transparent);
+}
+
+/* ── Arcade overlay (games launched from the Playground) ── */
+.arcade-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(10, 10, 12, 0.92);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  animation: arcadeFadeIn 300ms ease-out;
+  backdrop-filter: blur(8px);
+}
+@keyframes arcadeFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.arcade-overlay-close {
+  position: absolute; top: 18px; right: 18px; z-index: 10001;
+  min-height: 44px; padding: 0 16px;
+  background: #f4f3ef; color: #1d1d1b; border: none; border-radius: 8px;
+  font: 600 15px var(--font); cursor: pointer;
+}
+.arcade-overlay-host { display: flex; align-items: center; justify-content: center; }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .pro-hero { padding-top: 56px; }
+  .pro-impact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pro-story { grid-template-columns: 1fr; gap: 28px; }
+  .pro-case { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+  .pro-case:nth-child(even) .pro-case-visual { order: 0; }
+  .pro-case-visual { min-height: 140px; }
+  .pro-sec-experience { grid-template-columns: 1fr; gap: 28px; }
+  .pro-skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pro-play-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pro-contact { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .pro-section { padding-block: 56px; }
+  .pro-nav { flex-wrap: wrap; gap: 12px; }
+  .pro-nav-toggle { display: inline-flex; }
+  .pro-nav-cta { display: none; }
+  .pro-nav-links {
+    display: none;
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+  }
+  .pro-nav.is-open .pro-nav-links { display: flex; }
+  .pro-nav-links a { display: flex; align-items: center; min-height: 44px; font-size: 17px; }
+  .pro-case-dl { grid-template-columns: 1fr; gap: 4px; }
+  .pro-case-dl dd { margin-bottom: 10px; }
+  .pro-skill-grid { grid-template-columns: 1fr; gap: 24px; }
+  .pro-play-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pro-cta-row .pro-btn { flex: 1 1 auto; }
+}

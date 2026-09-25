@@ -5,12 +5,15 @@ import { startLightning } from './core/lightning.js';
 
 async function boot() {
   const root = mountRoot('#app');
-  // load initial theme
-  await themeManager.setTheme('neo-dark');
+  // load initial theme — `?theme=neo-dark` (or neo) brings back the older looks
+  const themes = ['pro', 'neo-dark', 'neo'];
+  const requested = new URLSearchParams(location.search).get('theme');
+  const theme = themes.includes(requested) ? requested : 'pro';
+  await themeManager.setTheme(theme);
   const comps = themeManager.getComponents();
 
-  // start lightning background effect
-  startLightning();
+  // start lightning background effect (the pro theme stays calm)
+  if (theme !== 'pro') startLightning();
 
   // render all sections
   renderSections(root, comps, portfolioData);
@@ -29,46 +32,52 @@ async function boot() {
   // wire header theme toggle
   const toggle = document.getElementById('theme-toggle');
 
-  // wire game icons in header — each opens its game in a full-screen overlay
-  const games = [
-    { id: 'game-pacman', module: './games/retroPacman.js' },
-    { id: 'game-snake',  module: './games/retroSnake.js' },
-    { id: 'game-space',  module: './games/retroSpaceShooter.js' },
-  ];
+  // any [data-game] button (header icons, Playground tiles) opens its game in a full-screen overlay
+  let overlay = null;
+  let stopFn = null;
+  let opener = null;
 
-  games.forEach(({ id, module: modPath }) => {
-    const btn = document.getElementById(id);
-    if (!btn) return;
-    let overlay = null;
-    let stopFn = null;
+  const closeArcade = () => {
+    if (!overlay) return;
+    if (stopFn) stopFn();
+    overlay.remove();
+    overlay = null;
+    stopFn = null;
+    if (opener) opener.focus();
+    opener = null;
+  };
 
-    btn.addEventListener('click', async () => {
-      if (overlay) {
-        if (stopFn) stopFn();
-        overlay.remove();
-        overlay = null;
-        stopFn = null;
-        return;
-      }
-      overlay = document.createElement('div');
-      overlay.className = 'arcade-overlay';
-      const closeBtn = document.createElement('button');
-      closeBtn.className = 'arcade-overlay-close';
-      closeBtn.textContent = '\u2716 Close';
-      closeBtn.addEventListener('click', () => {
-        if (stopFn) stopFn();
-        overlay.remove();
-        overlay = null;
-        stopFn = null;
-      });
-      const host = document.createElement('div');
-      host.className = 'arcade-overlay-host';
-      overlay.appendChild(closeBtn);
-      overlay.appendChild(host);
-      document.body.appendChild(overlay);
-      const mod = await import(modPath);
-      stopFn = mod.mountArcade(host);
-    });
+  const openArcade = async (modPath, trigger) => {
+    closeArcade();
+    opener = trigger;
+    overlay = document.createElement('div');
+    overlay.className = 'arcade-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', trigger.dataset.label || trigger.textContent.trim() || 'Game');
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'arcade-overlay-close';
+    closeBtn.textContent = '✖ Close';
+    closeBtn.addEventListener('click', closeArcade);
+    const host = document.createElement('div');
+    host.className = 'arcade-overlay-host';
+    overlay.appendChild(closeBtn);
+    overlay.appendChild(host);
+    document.body.appendChild(overlay);
+    closeBtn.focus();
+    const current = overlay;
+    const mod = await import(modPath);
+    // the overlay may have been closed while the module was loading
+    if (overlay === current) stopFn = mod.mountArcade(host);
+  };
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-game]');
+    if (trigger) openArcade(trigger.dataset.game, trigger);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeArcade();
   });
   if (toggle) {
     toggle.addEventListener('click', async (e) => {

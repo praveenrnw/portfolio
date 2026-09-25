@@ -30,6 +30,7 @@ A comprehensive breakdown of every module, how they connect, and the logic drivi
 10. [CSS Architecture](#10-css-architecture)
 11. [Key Design Decisions](#11-key-design-decisions)
 12. [UI Refinements (refine-ui)](#12-ui-refinements-refine-ui-branch)
+13. [Pro Theme (default)](#13-pro-theme-default)
 
 ---
 
@@ -1059,3 +1060,30 @@ The contact section was redesigned as a neo-brutal card:
 ---
 
 *Updated for the `refine-ui` branch — Feb 2026*
+
+---
+
+## 13. Pro Theme (default)
+
+A story-led professional theme in `src/themes/pro/`, loaded by default. The older looks are still available with `?theme=neo-dark` or `?theme=neo`.
+
+**Section order.** A theme can export `sectionOrder`, a list of render function names. `renderSections()` in `src/core/renderer.js` calls each one with the full `portfolioData` object. Themes without `sectionOrder` (neo, neo-dark) keep the original fixed order.
+
+| Order | Function | Data used |
+|-------|----------|-----------|
+| 1 | `renderNav` | `hero.name`, `links.resume` |
+| 2 | `renderHero` | `hero.title`, `hero.headline`, `hero.tagline` |
+| 3 | `renderImpact` | `impact[]` |
+| 4 | `renderStory` | `story.title`, `story.beats[]` |
+| 5 | `renderCaseStudies` | `caseStudies[]` (described by domain, never client names) |
+| 6 | `renderExperience` | `experience[]` |
+| 7 | `renderSkills` | `skillGroups[]` |
+| 8 | `renderPlayground` | `playground[]` (`game` = in-browser module, `url` = external) |
+| 9 | `renderContact` | `contact`, `links` |
+
+**Games.** `main.js` listens for clicks on any `[data-game]` element and opens that module's `mountArcade()` in the shared overlay. Playground tiles and the neo themes' header icons both use this. Escape or the Close button stops the game and returns focus to the button that opened it.
+
+**Links.** `links.resume`, `links.linkedin` and `links.github` are empty by default. Each one shows up in the nav and contact section only after it is filled in.
+
+**Styling.** Colours are tokens on `:root`, with a dark set under `prefers-color-scheme: dark`. The theme hides the static `.site-header` and skips the lightning background.
+

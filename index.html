@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Praveen Ramesh — Interactive App & Game Developer. Portfolio showcasing apps, games, and systems." />
-    <meta name="theme-color" content="#0E0820" />
+    <meta name="description" content="Praveen Ramesh — Flutter engineer building cross-platform apps for mobile, web and desktop, with a background in Unity games and VR learning simulations." />
+    <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="icon" href="/favicon.ico">
-    <title>Praveen Ramesh — Portfolio</title>
+    <title>Praveen Ramesh — Flutter Engineer</title>
   </head>
   <body>
     <a class="skip-link" href="#site-root">Skip to content</a>
@@ -17,7 +18,7 @@
       <div class="container">
         <div class="site-branding"></div>
         <nav class="header-games" aria-label="Mini-games">
-          <button class="game-icon" id="game-pacman" title="Play Pac-Man" aria-label="Play Pac-Man" data-label="PAC-MAN">
+          <button class="game-icon" id="game-pacman" data-game="./games/retroPacman.js" title="Play Pac-Man" aria-label="Play Pac-Man" data-label="PAC-MAN">
             <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
               <path d="M16 3 A13 13 0 1 1 16 29 A13 13 0 1 1 16 3" fill="#FFD700"/>
               <path d="M16 16 L30 8 L30 24 Z" fill="#1a1a2e"/>
@@ -27,7 +28,7 @@
               <circle cx="26" cy="20" r="1.2" fill="#00FFFF"/>
             </svg>
           </button>
-          <button class="game-icon" id="game-snake" title="Play Snake" aria-label="Play Snake" data-label="SNAKE">
+          <button class="game-icon" id="game-snake" data-game="./games/retroSnake.js" title="Play Snake" aria-label="Play Snake" data-label="SNAKE">
             <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
               <rect x="3" y="12" width="7" height="7" rx="2" fill="#00FF41"/>
               <rect x="9" y="12" width="6" height="6" rx="1" fill="#00DD38"/>
@@ -41,7 +42,7 @@
               <circle cx="25" cy="8" r="0.8" fill="#FF4488"/>
             </svg>
           </button>
-          <button class="game-icon" id="game-space" title="Play Space Shooter" aria-label="Play Space Shooter" data-label="SPACE">
+          <button class="game-icon" id="game-space" data-game="./games/retroSpaceShooter.js" title="Play Space Shooter" aria-label="Play Space Shooter" data-label="SPACE">
             <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
               <path d="M16 3 L22 22 L16 18 L10 22 Z" fill="#00C2FF" stroke="#005f99" stroke-width="0.5"/>
               <path d="M16 10 L18.5 20 L16 17 L13.5 20 Z" fill="#003d66"/>

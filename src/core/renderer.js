@@ -34,15 +34,18 @@ export function renderSections(container, components, data) {
   }
 
   container.innerHTML = '';
-  const order = [
-    // pass the full data so renderHero can merge About text into the hero
-    { fn: 'renderHero', data },
-    // terminal card (left) with full experience and skills details
-    { fn: 'renderTerminal', data },
-    // Note: experience section is intentionally omitted (rendered inside terminal)
-    { fn: 'renderProjects', data: data.projects },
-    { fn: 'renderContact', data: data.contact }
-  ];
+  // a theme can define its own section list; each entry receives the full data
+  const order = Array.isArray(components.sectionOrder)
+    ? components.sectionOrder.map((fn) => ({ fn, data }))
+    : [
+        // pass the full data so renderHero can merge About text into the hero
+        { fn: 'renderHero', data },
+        // terminal card (left) with full experience and skills details
+        { fn: 'renderTerminal', data },
+        // Note: experience section is intentionally omitted (rendered inside terminal)
+        { fn: 'renderProjects', data: data.projects },
+        { fn: 'renderContact', data: data.contact }
+      ];
 
   order.forEach((item, idx) => {
     if (typeof components[item.fn] === 'function') {
